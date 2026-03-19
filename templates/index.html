@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Grade Classification</h1>
+    <p class="subtitle">ML Based Performance Evaluation System</p>
+
+    <div class="quick-access">
+        <div class="card">
+            <h3>Model Accuracy</h3>
+            <p>{{ accuracy }}%</p>
+        </div>
+        <div class="card">
+            <h3>Subjects</h3>
+            <p>5 Updated Subjects</p>
+        </div>
+        <div class="card">
+            <h3>Algorithm</h3>
+            <p>Random Forest</p>
+        </div>
+    </div>
+
+    <form action="/predict" method="POST">
+
+        <div class="input-grid">
+            <input type="number" name="MACHINE LEARNING" placeholder="Machine Learning (0-100)" min="0" max="100" oninput="if(this.value>100) this.value=100; if(this.value<0) this.value=0;" required>
+            <input type="number" name="COMPILER DESIGN" placeholder="Compiler Design (0-100)" min="0" max="100" oninput="if(this.value>100) this.value=100; if(this.value<0) this.value=0;" required>
+            <input type="number" name="FLAT" placeholder="FLAT (0-100)" min="0" max="100" oninput="if(this.value>100) this.value=100; if(this.value<0) this.value=0;" required>
+            <input type="number" name="CNS" placeholder="CNS (0-100)" min="0" max="100" oninput="if(this.value>100) this.value=100; if(this.value<0) this.value=0;" required>
+            <input type="number" name="AI" placeholder="Artificial Intelligence (0-100)" min="0" max="100" oninput="if(this.value>100) this.value=100; if(this.value<0) this.value=0;" required>
+        </div>
+
+        <button type="submit">Predict Grade</button>
+    </form>
+
+</div>
+
+</body>
+</html>

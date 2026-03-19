@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Prediction Result</h1>
+
+    <div class="result-box">
+        <h2>Predicted Grade: <span class="highlight">{{ prediction }}</span></h2>
+        <p>Average Score: {{ average }}</p>
+        <p>Model Accuracy: {{ accuracy }}%</p>
+    </div>
+
+    <a href="/" class="back-btn">🔙 Go Back</a>
+
+</div>
+
+</body>
+</html>
